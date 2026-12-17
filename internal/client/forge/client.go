@@ -19,7 +19,7 @@ import (
 
 const (
 	DefaultBaseURL = "https://git.kamuhub.com"
-	// EnvURL overrides the gateway base URL (same pattern as KAMU_KAMUSITES_URL).
+	// EnvURL overrides the gateway base URL (same pattern as the other KAMU_*_URL overrides).
 	EnvURL = "KAMU_GIT_URL"
 )
 

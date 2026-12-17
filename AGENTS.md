@@ -1,5 +1,5 @@
 You are working in the **kamucli** repository — the public `kamu` CLI, one binary that
-drives the whole Kamu platform (kamudb, kamubee, kamudns, kamusites, kamustatus, org and
+drives the whole Kamu platform (kamudb, kamubee, kamudns, kamustatus, org and
 git operations) from one login against **kamuid**. Standalone public repo, un-folded from
 the kamuhub monorepo (2026-07-02). See `README.md` for the user-facing story; this file is
 the working agreement.
@@ -26,7 +26,7 @@ If a command needs a new capability, the server owns the rule; the CLI owns the 
 - `cmd/kamu/main.go` — entrypoint; builds the root command and executes.
 - `internal/command/<name>/` — one package per top-level command; `command.go` holds the thin
   cobra wrapper (`Runner`/`Preparer` pattern). Register new commands in `internal/command/root/root.go`.
-- `internal/client/<service>/` — one API client per service (kamuid, kamuhub, kamusites, …).
+- `internal/client/<service>/` — one API client per service (kamuid, kamuhub, kamustatus, …).
 - Shared: `internal/config`, `internal/iostreams`, `internal/render`, `internal/picker`.
 
 ## Auth model (load-bearing — don't conflate the two credentials)
@@ -34,7 +34,7 @@ If a command needs a new capability, the server owns the rule; the CLI owns the 
 - **Login** is the OIDC device-authorization grant (RFC 8628) against **kamuid** (issuer
   `accounts.kamuhub.com`, public client `kamu-cli`, no secret). The KamuID token is then
   exchanged at kamuhub `POST /api/cli/login` for a **kamuhub access key** (ADR 0006).
-- **Product commands** (sites, dns, status, clone, git) present the **kamuhub access key** as
+- **Product commands** (dns, status, clone, git) present the **kamuhub access key** as
   the bearer — a deliberately narrowed, org-scoped, TTL'd, revocable credential. Tenant scope
   is baked into the key (minted per-org at `kamu login --org <slug>`), not sent per request.
 - **Org-management commands** (`kamu orgs create/show/delete/invite/remove`) act **as the user**,
@@ -57,7 +57,7 @@ If a command needs a new capability, the server owns the rule; the CLI owns the 
 ## Git / releases
 
 - Feature work goes on a branch → PR → merge to `main` (this repo uses PRs; not every sibling does).
-- Commit subject style: `area: imperative summary` (e.g. `orgs: …`, `auth: …`, `sites: …`).
+- Commit subject style: `area: imperative summary` (e.g. `orgs: …`, `auth: …`, `dns: …`).
   The body documents *why* — reasoning, alternatives, non-obvious constraints — not process noise.
 - Cutting a release = tag `main` with `vX.Y.Z` and push the tag; CI (GoReleaser) does the rest.
   The tag is the release. Bump minor for new commands, patch for fixes.

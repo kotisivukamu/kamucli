@@ -1,13 +1,12 @@
 # kamu
 
-Unified CLI for the Kamu platform — drive **kamudb** (databases), **kamubee** (apps), **kamudns** (DNS), **kamusites** (websites), and **kamustatus** (uptime monitoring) from one binary with one login against **kamuid**.
+Unified CLI for the Kamu platform — drive **kamudb** (databases), **kamubee** (apps), **kamudns** (DNS), and **kamustatus** (uptime monitoring) from one binary with one login against **kamuid**.
 
 ```
 kamu auth login
 kamu db list
 kamu bee apps
 kamu dns zones
-kamu sites list
 kamu clone my-project
 kamu status projects list
 kamu billing invoices
@@ -16,7 +15,7 @@ kamu publish page.html
 
 `kamu status` talks to **kamustatus**, a kamuhub resource server. It uses the
 unified platform identity — the `kamu auth login` token, or a kamuhub access key
-(`export KAMU_ACCESS_KEY=...`, same as `kamu sites`). No project-scoped keys.
+(`export KAMU_ACCESS_KEY=...`, same as `kamu dns`). No project-scoped keys.
 
 A kamustatus project holds **properties** (one site origin each) and
 **monitors** (one check each); a monitor may belong to a property, which is what
@@ -104,7 +103,7 @@ page, `kamu publish list` shows what your organization has published.
 
 `kamu clone <project>` clones a project's git repository over HTTPS from the
 platform forge (`git.kamuhub.com`), which hosts repos for **every** project
-type — git access is a platform capability, not a sites feature. Your kamuhub
+type — git access is a platform capability, not tied to one product. Your kamuhub
 access key is the git credential: the clone hands it to git in memory (never
 in the URL, never on disk), and installs `kamu git-credential` as the
 repo-local credential helper, so plain `git pull` / `git push` just work
