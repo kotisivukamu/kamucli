@@ -9,7 +9,6 @@ import (
 	"github.com/kotisivukamu/kamucli/internal/command/billing"
 	"github.com/kotisivukamu/kamucli/internal/command/clone"
 	"github.com/kotisivukamu/kamucli/internal/command/db"
-	"github.com/kotisivukamu/kamucli/internal/command/dns"
 	"github.com/kotisivukamu/kamucli/internal/command/gitcredential"
 	"github.com/kotisivukamu/kamucli/internal/command/orgs"
 	"github.com/kotisivukamu/kamucli/internal/command/publish"
@@ -27,7 +26,7 @@ func New(bi BuildInfo) *cobra.Command {
 	root := &cobra.Command{
 		Use:           "kamu",
 		Short:         "Drive the Kamu platform from one CLI",
-		Long:          "kamu is the unified CLI for the Kamu platform — manage databases (kamudb), apps (kamubee), and DNS (kamudns) with a single login against kamuid.",
+		Long:          "kamu is the unified CLI for the Kamu platform — manage databases (kamudb), apps (kamubee), and uptime monitoring (kamustatus) with a single login against kamuid.",
 		SilenceUsage:  true,
 		SilenceErrors: true,
 	}
@@ -49,7 +48,6 @@ func New(bi BuildInfo) *cobra.Command {
 	add(publish.New(), "platform")
 	add(db.New(), "platform")
 	add(bee.New(), "platform")
-	add(dns.New(), "platform")
 	add(status.New(), "platform")
 	add(auth.New(), "account")
 	add(auth.NewLogin(), "account") // top-level `kamu login` alias for `kamu auth login`

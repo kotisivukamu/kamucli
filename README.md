@@ -1,12 +1,11 @@
 # kamu
 
-Unified CLI for the Kamu platform — drive **kamudb** (databases), **kamubee** (apps), **kamudns** (DNS), and **kamustatus** (uptime monitoring) from one binary with one login against **kamuid**.
+Unified CLI for the Kamu platform — drive **kamudb** (databases), **kamubee** (apps), and **kamustatus** (uptime monitoring) from one binary with one login against **kamuid**.
 
 ```
 kamu auth login
 kamu db list
 kamu bee apps
-kamu dns zones
 kamu clone my-project
 kamu status projects list
 kamu billing invoices
@@ -15,7 +14,7 @@ kamu publish page.html
 
 `kamu status` talks to **kamustatus**, a kamuhub resource server. It uses the
 unified platform identity — the `kamu auth login` token, or a kamuhub access key
-(`export KAMU_ACCESS_KEY=...`, same as `kamu dns`). No project-scoped keys.
+(`export KAMU_ACCESS_KEY=...`, same as `kamu publish`). No project-scoped keys.
 
 A kamustatus project holds **properties** (one site origin each) and
 **monitors** (one check each); a monitor may belong to a property, which is what

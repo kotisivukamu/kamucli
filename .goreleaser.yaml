@@ -79,7 +79,7 @@ homebrew_casks:
       token: "{{ .Env.HOMEBREW_TAP_TOKEN }}"
     directory: Casks
     homepage: "https://github.com/kotisivukamu/kamucli"
-    description: "Unified CLI for the Kamu platform — drive kamudb, kamubee, and kamudns with one auth"
+    description: "Unified CLI for the Kamu platform — drive kamudb, kamubee, and kamustatus with one auth"
     binaries:
       - kamu
     # An unsigned binary downloaded by brew carries com.apple.quarantine, which

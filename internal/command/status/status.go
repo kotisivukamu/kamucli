@@ -16,7 +16,7 @@ import (
 
 const (
 	// EnvAccessKey holds a kamuhub access key (a scoped, signed platform
-	// context), same as `kamu dns`. This is the only credential
+	// context), same as `kamu publish`. This is the only credential
 	// `kamu status` accepts: kamustatus is now reached through the kamuhub BFF,
 	// which requires the signed platform context.
 	EnvAccessKey = "KAMU_ACCESS_KEY"
@@ -24,7 +24,7 @@ const (
 )
 
 // keyFlag is the --key persistent flag value (a kamuhub access key), shared by
-// every `kamu status` subcommand, mirroring `kamu dns`.
+// every `kamu status` subcommand, mirroring `kamu publish`.
 var keyFlag string
 
 func New() *cobra.Command {
@@ -43,7 +43,7 @@ func New() *cobra.Command {
 }
 
 // client resolves the kamuhub access key (--key then env) and builds a
-// kamustatus client pointed at the BFF, exactly like `kamu dns`.
+// kamustatus client pointed at the BFF, like the other product commands.
 // The raw KamuID access token from `kamu auth login` is deliberately NOT
 // accepted: kamustatus (a resource server) now requires the BFF-signed
 // X-Kamuhub-Authz context, which only the access-key path through the front

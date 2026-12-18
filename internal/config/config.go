@@ -128,7 +128,6 @@ type Endpoints struct {
 	Kamuhub    string `yaml:"kamuhub,omitempty"`
 	Kamudb     string `yaml:"kamudb,omitempty"`
 	Kamubee    string `yaml:"kamubee,omitempty"`
-	Kamudns    string `yaml:"kamudns,omitempty"`
 	Kamustatus string `yaml:"kamustatus,omitempty"`
 }
 
